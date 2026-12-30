@@ -1,0 +1,28 @@
+{
+  "name": "sales-agent-evals",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A sales agent for a fictional camping store. Code checks what the model says before the customer sees it.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "chat": "node --env-file-if-exists=.env src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc",
+    "lint": "biome check .",
+    "eval": "node --env-file-if-exists=.env evals/run.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
